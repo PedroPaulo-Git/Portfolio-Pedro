@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light: the original portfolio look (dotted grey canvas, white panels, ink text). */
+:root {
+  --bg: #efefef;
+  --dot: rgba(190, 190, 190, 0.7);
+  --panel: #ffffff;
+  --panel-soft: #f8f9fa;
+  --line: #e3e3e3;
+  --fg: #141414;
+  --fg-soft: #8a8787;
+  --muted: #5f5f66;
+  --pill: #ffffff;
+  --ink: #1c1d20;
+  --ink-fg: #ffffff;
+  --accent: #6d5bd0;
+  --ok: #138a4d;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.18);
+}
+
+/* Dark: same structure, inverted ink. */
+.dark {
+  --bg: #0d0d0f;
+  --dot: rgba(70, 70, 76, 0.55);
+  --panel: #151518;
+  --panel-soft: #121215;
+  --line: #26262b;
+  --fg: #f3f3f4;
+  --fg-soft: #77767d;
+  --muted: #a3a3ab;
+  --pill: #1d1d21;
+  --ink: #f3f3f4;
+  --ink-fg: #111113;
+  --accent: #9d8cff;
+  --ok: #4ade80;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-soft: var(--panel-soft);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-muted: var(--muted);
+  --color-pill: var(--pill);
+  --color-ink: var(--ink);
+  --color-ink-fg: var(--ink-fg);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-otterco);
+  --shadow-soft: var(--shadow);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* The 4px dot texture from the original site, redrawn with a token so it works in both themes. */
+.bg-dots {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 0.6px, transparent 0.8px);
+  background-size: 4px 4px;
+}
+
+/* Ink-to-grey headline, as in the original hero. */
+.text-gradient {
+  background-image: linear-gradient(to right, var(--fg) 35%, var(--fg-soft));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--ink-fg);
+}
+
+@keyframes kick {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(-12deg);
+  }
+}
+.animate-kick {
+  animation: kick 8s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-kick,
+  .animate-marquee {
+    animation: none;
+  }
+}
